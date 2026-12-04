@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <main>
+        <div class="bgshadow hidden"></div>
+        <div class="modal-menu hidden">
+            <div class="modal__nav">
+                <button data-set="list" class="modal-active">Список</button>
+                <button data-set="grid">Карточки</button>
+            </div>
+            <ul class="modal-list active" id="modal-list">
+
+            </ul>
+            <ul class="modal-grid" id="modal-grid">
+
+            </ul>
+            <button class="modal-close" id="modal-close">X</button>
+            <div class="modal-editing hidden" id="edit">
+                <button class="modal-close" id="edit-close">X</button>
+                <form class="todo__form editing__form" method="post" enctype="multipart/form-data" id="editing-form">
+                    <div class="todo__inputs">
+                        <label for="editing-file">Изменить фото (опционально)</label>
+                        <input type="file" name="editing-file" class="todo-file" id="editing-file" accept="image/*">
+                    </div>
+                    <div class="todo__inputs">
+                        <input type="text" name="editing-title" placeholder="Поменять название задачи..." required
+                            id="editing-title">
+                        <label for="editing-title" class="hint">Поменять название задачи</label>
+                    </div>
+                    <div class="todo__inputs">
+                        <input type="date" name="editing-date" id="editing-date" required>
+                        <label for="editing-date" class="hint">Поменять дату окончания</label>
+                    </div>
+                    <button type="submit">Изменить задачу</button>
+                </form>
+            </div>
+        </div>
+        <div class="app">
+            <span class="app__name">To-Do</span>
+            <div class="login">
+                <form class="todo__name" method="post" id="form-username">
+                    <div class="todo__inputs">
+                        <input type="text" name="username" placeholder="Введите имя..." required id="username">
+                        <button type="submit">Изменить имя</button>
+                    </div>
+                </form>
+            </div>
+            <div class="app__todo-container">
+                <div class="modal">
+                    <div class="modal__btn-open">
+                        <button id="modal-open">Открыть меню редактирования</button>
+                    </div>
+                </div>
+                <div class="filter">
+                    <div class="filter-container">
+                        <button data-set="all" class="checked">Все</button>
+                        <button data-set="running">В процессе</button>
+                        <button data-set="finished">Готовые</button>
+                    </div>
+                </div>
+                <span class="todo__title">Назначить новую задачу</span>
+                <form class="todo__form" method="post" enctype="multipart/form-data" id="form">
+                    <div class="todo__inputs">
+                        <input type="text" name="task" placeholder="Название задачи..." required id="task">
+                        <label for="task" class="hint">Введите новую задачу</label>
+                    </div>
+                    <div class="todo__inputs">
+                        <input type="date" name="date" id="date" required>
+                        <label for="date" class="hint">Дата окончания</label>
+                    </div>
+                    <div class="todo__inputs">
+                        <label for="file">Загрузите фото (опционально)</label>
+                        <input type="file" name="file" class="todo-file" id="file" accept="image/*">
+                    </div>
+                    <button type="submit">Создать задачу</button>
+                </form>
+            </div>
+        </div>
+        <section class="todo-list">
+            <div class="content__todo-list ui-width">
+                <div class="hello">
+                    <div class="hello__left">
+                        <span>
+                            Привет,
+                            <span id="name"></span>! Что сегодня
+                            поделаем?
+                        </span>
+                    </div>
+                    <div class="hello__mid">
+                        <span id="counterContainer">Выполнено: <b id="count"></b> из <b id="total"></b></span>
+                    </div>
+                    <div class="hello__right">
+                        <div class="hello__user">
+                            <div class="img__container">
+                                <label class="avatar-upload">
+                                    <img id="avatar-preview" alt="Аватар">
+
+                                    <div class="avatar-overlay">
+                                        <span>Загрузить фото</span>
+                                    </div>
+
+                                    <input id="avatar-input" type="file" accept="image/*">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list" id="list">
+
+                </ul>
+            </div>
+        </section>
+
+    </main>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
